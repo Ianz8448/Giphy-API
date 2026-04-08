@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Giphy Request API</title>
+            <link rel="stylesheet" href="styles.css"></link>
+        </head>
+        <body>
+            <h1 id="title">Giphy Request API</h1>
+            <label for="search-input">Search:</label>
+            <input id="search-input" type="text" placeholder="Enter a search term..."></input>
+            <label for="quantity-input">Limit:</label>
+            <input id="quantity-input" type="number" value="5" min="1" max="24" />
+            <input id="search-button" type="button" value="Search" onclick="run()"></input>
+            <div id="gifs-div"></div>
+            <script type="module" src="main.js"></script>
+        </body>
+    </html>
