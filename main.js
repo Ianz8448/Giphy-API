@@ -35,19 +35,42 @@ function createURI (search, searchQuantity) {
 }
 
 function run() {
-    let xhr = new XMLHttpRequest();
-    xhr.open("GET", searchURI, true);
-
-    xhr.onreadystatechange = function () {
-        if (this.readyState == 4 && this.status == 200) {
-            const data = JSON.parse(this.responseText);
+    fetch(searchURI)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
             gifsContainer.innerHTML = "";
             data.data.forEach(gif => {
-            const img = document.createElement("img");
-            img.src = gif.images.original.url;
-            gifsContainer.appendChild(img);
+                const img = document.createElement("img");
+                img.src = gif.images.original.url;
+                gifsContainer.appendChild(img);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching GIFs:', error);
+            gifsContainer.innerHTML = "<p>Error loading GIFs. Please try again.</p>";
         });
-        }
-    }
-    xhr.send();
 }
+
+// async function run() {
+//         await fetch(searchURI).then(response => {
+//             if (!response.ok) {
+//                 throw new Error(`HTTP error! status: ${response.status}`);
+//             }
+//             const data = response.json();
+//         gifsContainer.innerHTML = "";
+//         data.data.forEach(gif => {
+//             const img = document.createElement("img");
+//             img.src = gif.images.original.url;
+//             gifsContainer.appendChild(img);
+//         });
+//         })
+//         .catch(error => {
+//             console.error('Fetch error:', error);
+//             throw error; // Re-throw the error to be caught by the outer catch
+//         });
+// }
